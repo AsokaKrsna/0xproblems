@@ -139,11 +139,8 @@ export function App({ dataset }: { dataset: ProblemsDataset }) {
     if (item) navigate({ selectedCategory: name, mapFace: 'topic', programScope: null, problemId: item.masterId })
   }
 
-  const isTopicOverview = viewMode === 'map' && mapFace === 'topic' && !activeCategory
-  const footerAction = viewMode === 'map' ? 'Browse problems' : 'Return to the map'
-
   return (
-    <div className={isTopicOverview ? 'atlas-app atlas-overview' : 'atlas-app'}>
+    <div className="atlas-app">
       <a className="skip-link" href="#workspace">Skip to problems</a>
       <header className="topbar">
         <nav className="view-tabs" aria-label="View">
@@ -196,9 +193,9 @@ export function App({ dataset }: { dataset: ProblemsDataset }) {
         <main className={`main-workspace ${viewMode === 'list' ? 'list-mode' : ''}`}>
           <div className="workspace-toolbar">
             <div className="breadcrumb">
-              <h1 className={activeCategory || activeProgramScope ? 'sr-only' : undefined}>Cybersecurity problem atlas</h1>
               {activeCategory && <><button onClick={() => selectCategory('ALL')}><ArrowLeft size={13} /> All categories</button><span>/</span><span className="accent-text">{activeCategory.name}</span></>}
               {activeProgramScope && <><button onClick={() => navigate({ programScope: null })}><ArrowLeft size={13} /> All programs</button><span>/</span><span className="accent-text">{activeProgramScope.name}{activeProgramScope.edition !== null && ` · ${activeProgramScope.edition || 'Edition not specified'}`}</span></>}
+              {!activeCategory && !activeProgramScope && <span>Cybersecurity problem atlas</span>}
             </div>
             {viewMode === 'map' && <div className="map-face-tabs view-tabs" role="group" aria-label="Map grouping">
               <button type="button" aria-pressed={mapFace === 'topic'} className={mapFace === 'topic' ? 'is-active' : ''} onClick={() => navigate({ mapFace: 'topic' })}>Topic</button>
@@ -218,27 +215,8 @@ export function App({ dataset }: { dataset: ProblemsDataset }) {
       </div>
 
       <footer className="atlas-footer">
-        <div className="atlas-footer-card atlas-footer-intro">
-          <p className="atlas-footer-title">Find a problem worth solving.</p>
-          <p className="atlas-footer-detail">Explore published cybersecurity briefs and the topics they connect.</p>
-          <button type="button" className="atlas-footer-action" aria-label={footerAction}
-            onClick={() => navigate({ viewMode: viewMode === 'map' ? 'list' : 'map' })}>
-            <span>{footerAction}</span>
-            <ArrowUpRight className="atlas-footer-arrow" size={13} aria-hidden />
-            {viewMode === 'map'
-              ? <List className="atlas-footer-icon" size={14} aria-hidden />
-              : <Hexagon className="atlas-footer-icon" size={14} aria-hidden />}
-          </button>
-        </div>
-        <div className="atlas-footer-card atlas-footer-meta">
-          <dl className="atlas-stats" aria-label="Collection totals">
-            <div><dt>briefs</dt><dd>{dataset.totalUnique}</dd></div>
-            <div><dt>categories</dt><dd>{dataset.categories.length}</dd></div>
-            <div><dt>programs</dt><dd>{programCount}</dd></div>
-            <div><dt>cross-listed</dt><dd>{dataset.master.filter(item => item.otherCategories.length > 0).length}</dd></div>
-          </dl>
-          <p className="atlas-footer-detail">Marks are briefs. Lines show shared briefs.</p>
-        </div>
+        <div className="atlas-intro"><h1>Find a problem worth solving.</h1><p>Real cybersecurity briefs. Explore a category,<br className="desktop-break" /> trace the overlaps, pick your next build.</p><button className="text-link" onClick={() => navigate({ viewMode: viewMode === 'map' ? 'list' : 'map' })}>{viewMode === 'map' ? 'Browse problems' : 'Return to the map'}<ArrowUpRight size={13} /></button></div>
+        <div className="atlas-meta"><dl className="atlas-stats"><div><dt>unique problems</dt><dd>{dataset.totalUnique}</dd></div><div><dt>categories</dt><dd>{dataset.categories.length}</dd></div><div><dt>programs</dt><dd>{programCount}</dd></div><div><dt>cross-listed</dt><dd>{dataset.master.filter(item => item.otherCategories.length > 0).length}</dd></div></dl><p>{viewMode === 'map' && mapFace === 'program' ? 'Each mark is a problem. Open a program to browse its editions.' : 'Each mark is a problem. Lines connect categories with shared briefs.'}</p></div>
       </footer>
       <ProblemDrawer problem={selectedProblem} categories={dataset.categories} onClose={() => selectProblem(null)} onJumpCategory={jumpCategory} />
     </div>

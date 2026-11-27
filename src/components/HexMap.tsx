@@ -230,7 +230,7 @@ export function HexMap({ categories, filteredByCategory, selectedCategory, selec
       <div className="map-bottom-bar">
         <span className="map-hint">
           {activeCategory ? 'Scroll for next / previous category' : 'Select a category to explore'}
-          <span>Ctrl + scroll to zoom</span>
+          <span> · Ctrl + scroll to zoom</span>
         </span>
         <div className="zoom-controls">{activeCategory && <><button aria-label="Previous category" onClick={() => stepCategory(-1)}><ChevronUp size={14} /></button><button aria-label="Next category" onClick={() => stepCategory(1)}><ChevronDown size={14} /></button></>}<button aria-label="Zoom out" onClick={() => setZoom(value => Math.max(0.4, value / 1.2))} disabled={zoom <= 0.4}><Minus size={14} /></button><output aria-label="Zoom level">{Math.round(zoom * 100)}%</output><button aria-label="Zoom in" onClick={() => setZoom(value => Math.min(7, value * 1.2))} disabled={zoom >= 7}><Plus size={14} /></button><button aria-label="Reset map view" onClick={reset}><LocateFixed size={14} /></button></div>
       </div>
