@@ -29,6 +29,7 @@ const CATEGORY_META = {
   'Defense, Counter-UAS & EW': { code: 'DEF', color: '#60a5fa' },
   'Privacy, Identity & Biometrics': { code: 'PRV', color: '#818cf8' },
   'PQC & Blockchain': { code: 'PQC', color: '#ec4899' },
+  'AI Model Security': { code: 'AIM', color: '#f97316' },
 }
 
 const FALLBACK_COLORS = [

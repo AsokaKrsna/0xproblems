@@ -43,6 +43,7 @@ This reduces initial loading and JavaScript parsing. Metadata, graph geometry, a
 ## Map controls
 
 - Choose **Topic** for the category atlas or **Program** to browse event series and filter by edition. The Explorer carries over the selected scope and filters.
+- Use the **Category** picker or a category label on an Explorer row to filter the list. Share the current URL to open the same view, scope, search, and filters.
 - Overview: scroll to zoom. After selecting a category: scroll down for the next category or up for the previous one. The wheel center and focused position stay anchored; motion snaps one category at a time and wraps around.
 - Ctrl+scroll or the zoom controls change scale; dragging pans. The problem index scrolls independently.
 - Mouse crosshairs follow the cursor across the full visible map, including the space beside the circle. Their coordinates are map-viewport pixels. They hide outside the map and during touch input.

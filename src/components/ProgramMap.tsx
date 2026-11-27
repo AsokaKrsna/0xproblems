@@ -1,12 +1,8 @@
 import { useEffect, useMemo, useRef } from 'react'
 import { ArrowUpRight } from 'lucide-react'
+import type { ProgramScope } from '../atlasLocation'
 import { getProgramName } from '../dataAccess'
 import type { ProblemItem } from '../types'
-
-export interface ProgramScope {
-  name: string
-  edition: string | null
-}
 
 interface ProgramMapProps {
   items: ProblemItem[]
@@ -81,10 +77,13 @@ export function ProgramMap({ items, matches, scope, onScopeChange, onSelectProbl
             )}
           </select>
         </label>
-        {organizations.size > 0 && <dl className="program-organizers">
-          <dt>Organizations</dt>
-          {[...organizations].sort().map(organization => <dd key={organization}>{organization}</dd>)}
-        </dl>}
+        <div className="program-results">
+          <p aria-live="polite">{visibleItems.length} {visibleItems.length === 1 ? 'brief' : 'briefs'}</p>
+          {organizations.size > 0 && <details key={activeName} className="program-organizers">
+            <summary>Organizations ({organizations.size})</summary>
+            <ul>{[...organizations].sort().map(organization => <li key={organization}>{organization}</li>)}</ul>
+          </details>}
+        </div>
         <ul className="program-briefs">
           {visibleItems.map(item => <li key={item.masterId}>
             <button type="button" onClick={() => onSelectProblem(item)}>

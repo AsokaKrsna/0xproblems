@@ -63,6 +63,7 @@ export function ProblemDrawer({ problem, categories, onClose, onJumpCategory }: 
   }, [problem?.category])
   if (!problem) return null
   const category = categories.find(item => item.name === problem.category)
+  const showEdition = problem.editionYear && !problem.competition.includes(problem.editionYear)
   const copyText = async (action: 'brief' | 'link', text: string) => {
     try {
       await navigator.clipboard.writeText(text)
@@ -98,6 +99,9 @@ export function ProblemDrawer({ problem, categories, onClose, onJumpCategory }: 
       <div className="drawer-body">
         <h2 id="brief-title">{problem.title}</h2>
         {problem.archiveReason && <p className="brief-archive"><strong>Archived brief</strong> {problem.archiveReason}</p>}
+        {(problem.competition || problem.editionYear || problem.sourceId) && <p className="brief-origin">
+          {[problem.competition, showEdition && problem.editionYear, problem.sourceId].filter(Boolean).join(' · ')}
+        </p>}
         <div className="brief-tags"><span>{problem.category}</span><span>{problem.buildType}</span></div>
         <dl className="brief-scores"><div><dt>2026 relevance</dt><dd>{problem.relevance2026}<small> / 10</small></dd></div><div><dt>Demand / impact <span>(approx.)</span></dt><dd>{problem.demandImpact}<small> / 10</small></dd></div></dl>
         <section className="brief-specification">

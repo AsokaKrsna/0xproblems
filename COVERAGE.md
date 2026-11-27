@@ -6,16 +6,45 @@ The atlas aims to cover published cybersecurity problems across regions, organiz
 
 | Workbook region | Master entries |
 | --- | ---: |
-| India | 177 |
-| Global | 31 |
-| United States | 31 |
+| India | 180 |
+| Global | 54 |
+| United States | 40 |
 | NATO / Allied | 15 |
 | Australia | 1 |
 | United States / United Kingdom | 2 |
 | China / South Korea | 1 |
-| **Total** | **258** |
+| Uganda | 1 |
+| Barbados | 1 |
+| **Total** | **295** |
 
-The regional totals count current workbook labels. “Global” and “NATO / Allied” are cross-border labels. The workbook has 281 master rows, with 23 archived entries omitted from the active totals.
+The regional totals count current workbook labels. “Global” and “NATO / Allied” are cross-border labels. Of 318 master rows, 23 are archived. Smart India Hackathon accounts for 97 active briefs. The other 198 span 41 program series.
+
+## Non-SIH expansion
+
+This pass added 37 organizer-published briefs across 13 programs, including 12 programs new to the atlas. Topics include industrial incident response, model supply chain security, media forensics, biometrics, privacy, and digital payment fraud.
+
+| Program | Edition and result |
+| --- | --- |
+| DOE CyberForce Competition | Four college competition scenarios cover distributed power resources, a wind energy incident, an offshore platform, and a geothermal power outage. [2023 archive](https://cyberforce.energy.gov/cyberforce-competition/prior-competitions/doe-cyberforce-competition-2023/) · [2024 brief](https://cyberforce.energy.gov/wp-content/uploads/2024/07/CyberForce-2024-Scenario.png) · [2025 brief](https://cyberforce.energy.gov/wp-content/uploads/2025/07/2025-SCENARIO.png) · [2026 brief](https://cyberforce.energy.gov/wp-content/uploads/2026/07/Scenario-2026.pdf) |
+| SIF Space Hackathon | Added ISRO's 2023 Topic 4 on detecting and reporting threats in the Bhuvan Geoportal. [Official brief](https://bhuvan.nrsc.gov.in/hackathon/iisf2023/topics/Topic04.pdf) |
+| eRaksha Hackathon | Added both 2026 briefs from eDC IIT Delhi and CyberPeace. The two prototypes address home IoT defense and edge deepfake detection. [Official prompts](https://www.cyberchallenge.in/eraksha) |
+| iSAFE Hackathon | Added the 2026 synthetic-content provenance and digital scam protection challenges. [ITU WSIS challenge areas](https://www.itu.int/net4/wsis/forum/2026/en/Home/Hackathon) |
+| Open Media Forensics Challenge | Added six tracks with separate evaluation targets from NIST's 2022 plan. The organizer's site notes that evaluation datasets were withheld from public release. [Official task summary](https://mfc.nist.gov/#pills-task) · [Evaluation plan](https://mig.nist.gov/MFC/Web/EvalPlan/OpenMFC2022EvaluationPlan.pdf) |
+| TrojAI | Added four rounds covering backdoor detection in image, text, and network models, and mitigation in instruction-tuned language models. The new **AI Model Security** category collects these tasks. [2020 image round](https://pages.nist.gov/trojai/docs/image-classification-jun2020.html) · [2021 text round](https://pages.nist.gov/trojai/docs/nlp-sentiment-classification-mar2021.html) · [2024 network round](https://pages.nist.gov/trojai/docs/cyber-network-c2-feb2024.html) · [2024 mitigation round](https://pages.nist.gov/trojai/docs/mitigation-llm-instruct-oct2024.html) |
+| ASVspoof Challenge | Added four published tasks across 2015, 2017, and both 2019 tracks. [2015 task](https://www.asvspoof.org/index2015.html) · [2017 task](https://www.asvspoof.org/index2017.html) · [2019 tracks](https://www.asvspoof.org/index2019.html) |
+| LivDet | Added eight software and system tasks across noncontact fingerprint, fingerprint, iris, and face events. [Noncontact fingerprint 2023](https://noncontactfingerprint2023.livdet.org/index.php) · [Fingerprint 2025](https://sites.unica.it/livdet/) · [Iris 2025](https://livdet-iris.org/2025/) · [Face 2026](https://face2026.livdet.org/) |
+| Deepfake Detection Challenge | Added the 2019–2020 video detection task, including the independent final test. [Organizer challenge summary](https://ai.meta.com/blog/deepfake-detection-challenge-results-an-open-initiative-to-advance-ai/) · [Evaluation paper](https://arxiv.org/abs/2006.07397) |
+| KDD Cup | Added the original 1999 network intrusion detection contest task as historical coverage. [UCI task archive](https://kdd.ics.uci.edu/databases/kddcup99/task.html) |
+| ETHOnline | Added two 2024 sponsor briefs with working-demo requirements for private computation and wallet login. [Nillion](https://ethglobal.com/events/ethonline2024/prizes/nillion) · [Web3Auth](https://ethglobal.com/events/ethonline2024/prizes/web3auth) |
+| Xente Fraud Detection Challenge | Added the 2019 Ugandan digital payments fraud competition. The IndabaX Benin 2022 edition reuses the same Xente task and transaction data, so the atlas has one brief. [Xente challenge](https://zindi.world/competitions/xente-fraud-detection-challenge) · [Benin edition data](https://zindi.world/competitions/indabax-benin-2022/data) |
+| Barbados AI Fraud Detection Hackathon | Added the 2025 Barbados transaction fraud task and its F1 evaluation. [Published challenge](https://zindi.world/competitions/barbados-ai-fraud-detection-hackathon) |
+
+| Follow-up needed | What the available material establishes |
+| --- | --- |
+| Indian PSB Hackathon Series 2025 | The Department of Financial Services published a winning team's account naming Bank of Baroda's Zero Trust API Security and Third-Party Risk Management task. The IIT Hyderabad FinShield page was unreachable. The original prompt books for each participating bank would establish their distinct requirements. [Bank of Baroda team account](https://financialservices.gov.in/sites/default/files/media/2026-01/BOB-Winning-Team-Hackathon-Journey-Summary.pdf) · [IIT Hyderabad event](https://finshield.iith.ac.in/hackathon) |
+| Economic Times AI Hackathon 2026 | The official event page says prompts were released to shortlisted participants. A submission identifies the digital public safety task. A publicly released prompt is still needed for intake. [Official event](https://economictimes.indiatimes.com/et-ai-hackathon/2nd-edition) |
+| JECRC TechFest and Vel Tech Fusion Forge | Team repositories identify CY_01 and a rural banking security task. The original organizer briefs are still needed. [JECRC team repository](https://github.com/Anukaranhiran/JU-techfest) · [Vel Tech team repository](https://github.com/ArokiyaNithish/AI-SecureRuralPay-App) |
+| Cyber 9/12 Strategy Challenge | The organizer lists university-facing regional editions across Africa, Europe, Asia, Latin America, Oceania, and the United States. A published edition-specific scenario packet is still needed. [Organizer overview](https://www.atlanticcouncil.org/programs/cyber-statecraft-initiative/cyber-912/) |
 
 ## University and academic competition sources
 
