@@ -7,19 +7,46 @@ The atlas aims to cover published cybersecurity problems across regions, organiz
 | Workbook region | Master entries |
 | --- | ---: |
 | India | 180 |
-| Global | 54 |
-| United States | 40 |
+| Global | 67 |
+| United States | 45 |
 | NATO / Allied | 15 |
+| China / Singapore | 6 |
 | Australia | 1 |
 | United States / United Kingdom | 2 |
 | China / South Korea | 1 |
+| South Korea / Europe | 1 |
+| Indonesia | 1 |
+| Switzerland | 1 |
 | Uganda | 1 |
 | Barbados | 1 |
-| **Total** | **295** |
+| **Total** | **322** |
 
-The regional totals count current workbook labels. “Global” and “NATO / Allied” are cross-border labels. Of 318 master rows, 23 are archived. Smart India Hackathon accounts for 97 active briefs. The other 198 span 41 program series.
+The regional totals count workbook labels, including cross-border programs. Of 345 master rows, 23 are archived. The atlas has 55 active program series. India accounts for 180 active briefs, including 97 from Smart India Hackathon. The other 142 briefs are from outside India or from cross-border programs.
 
-## Non-SIH expansion
+## International expansion
+
+This pass added 27 published briefs across 13 programs new to the atlas. Cyber crisis scenarios with an assessed analysis and response deliverable use the **Cyber Crisis & Policy** category and the **Incident analysis** build type.
+
+| Program | Edition and result |
+| --- | --- |
+| President’s Cup Cybersecurity Competition | Added a 2021 endpoint remediation brief developed by Carnegie Mellon’s Software Engineering Institute for CISA. The grading checks four changes to the compromised host. [Published brief](https://github.com/cisagov/prescup-challenges/blob/main/pc3/individual-a/round1-remote-ruction-remediation/README.md) · [CMU SEI archive](https://www.sei.cmu.edu/library/presidents-cup-cybersecurity-competition-challenges/) |
+| Cyber 9/12 Strategy Challenge | Added five university competition scenarios published by the Atlantic Council for Geneva, Austin, and Washington, DC. Cases cover electricity, election continuity, ports, connected vehicles, and desalination. [Scenario archive](https://www.atlanticcouncil.org/technology-innovation/cybersecurity/cyber-9-12-strategy-challenge-preparation-materials/) |
+| Audio Deepfake Detection Challenge | Added six defensive tracks in the 2022 and 2023 organizer specifications, including noisy and partial fakes, temporal localization, and attribution. [2022 specifications](https://arxiv.org/abs/2202.08433) · [2023 specifications](https://arxiv.org/abs/2305.13774) |
+| SASV and WildSpoof | Added the 2022 integrated speaker verification and spoofing task from the South Korean and European organizers, and the 2026 ICASSP track on verification in real-world audio conditions. [SASV challenge](https://sasv-challenge.github.io/) · [WildSpoof submission rules](https://wildspoof.github.io/3_submission_guidelines/#2-sasv-track) |
+| Find IT! Hackathon | Added Universitas Gadjah Mada’s 2026 Track B from the official Indonesian guidebook. The track requires a working language application that processes sensitive data locally. [Hackathon guidebook](https://www.find-it.id/file/Hackathon-Guidebook-2026.pdf) |
+| NTIRE Robust Deepfake Detection Challenge | Added the 2026 image forgery detection task on quality-degraded inputs from the published organizer report. [Challenge report](https://openaccess.thecvf.com/content/CVPR2026W/NTIRE/html/Hopf_Robust_Deepfake_Detection_NTIRE_2026_Challenge_Report_CVPRW_2026_paper.html) |
+| iDASH Secure Genome Analysis Competition | Added five data protection and governance tasks covering differential privacy, certificate records, secure linkage, dynamic consent, and dataset access. [2021 tasks](https://www.humangenomeprivacy.org/2021/competition-tasks.html) · [2022 tasks](https://www.humangenomeprivacy.org/2022/competition-tasks.html) · [2023 tasks](https://www.humangenomeprivacy.org/2023/competition-tasks.html) · [2025 tasks](https://www.humangenomeprivacy.org/2025/competition-tasks.html) |
+| CSAW Embedded Security Challenge | Added the independently scored 2021 defensive research track on embedded side-channel and fault-attack mitigation. [Organizer brief](https://github.com/TrustworthyComputing/csaw_esc_2021/blob/558f7649bac9dbf000e776d67fbdb257bab1b35d/challenge_description.md) |
+| Open cryptographic design competitions | Added password hashing, lightweight authenticated encryption, two original post-quantum tracks, and the follow-up post-quantum signature call. [Password Hashing Competition](https://www.password-hashing.net/cfh.html) · [Lightweight cryptography](https://csrc.nist.gov/projects/lightweight-cryptography) · [Original post-quantum call](https://csrc.nist.gov/projects/post-quantum-cryptography/post-quantum-cryptography-standardization/call-for-proposals) · [Additional signatures](https://csrc.nist.gov/Projects/pqc-dig-sig/standardization/call-for-proposals) |
+
+| Event or region | Remaining gap |
+| --- | --- |
+| Carnegie Mellon TartanHacks | The published 2026 prizes cover broad finance, privacy, and tool themes. A dedicated cybersecurity prompt with its own requirements is still needed. CMU is represented through its Software Engineering Institute and the FLIQ quantum computing club brief. [ScottyLabs prize archive](https://github.com/ScottyLabs/tartanhacks-landing-2026/blob/8979b6f2279cf60e04d71e31e74793c3c7678095/js/prizes.js) |
+| Cyber 9/12 regional editions | Official pages establish editions in South Africa, Australia, Costa Rica, and the Dominican Republic. Their edition-specific scenario packets are still needed. [Global program](https://www.atlanticcouncil.org/programs/cyber-statecraft-initiative/cyber-912/) · [South Africa event](https://www.atlanticcouncil.org/news/press-releases/atlantic-councils-cyber-9-12-strategy-challenge-expands-to-south-africa/) · [Canberra event](https://www.atlanticcouncil.org/event/cyber-9-12-canberra/) |
+| New Zealand Cyber Security Challenge | The University of Waikato describes a flag-based competition. A standalone defensive scenario with assessed work has yet to be verified. [Organizer archive](https://cybersecuritychallenge.org.nz/) |
+| Universitas Gadjah Mada Data Analytics Competition | The official guidebook confirms a separately issued dataset and evaluation document. The full face anti-spoofing prompt still needs verification. [Data Analytics guidebook](https://www.find-it.id/file/DAC-Guidebook-2026.pdf) |
+
+## Earlier non-SIH expansion
 
 This pass added 37 organizer-published briefs across 13 programs, including 12 programs new to the atlas. Topics include industrial incident response, model supply chain security, media forensics, biometrics, privacy, and digital payment fraud.
 
@@ -44,7 +71,6 @@ This pass added 37 organizer-published briefs across 13 programs, including 12 p
 | Indian PSB Hackathon Series 2025 | The Department of Financial Services published a winning team's account naming Bank of Baroda's Zero Trust API Security and Third-Party Risk Management task. The IIT Hyderabad FinShield page was unreachable. The original prompt books for each participating bank would establish their distinct requirements. [Bank of Baroda team account](https://financialservices.gov.in/sites/default/files/media/2026-01/BOB-Winning-Team-Hackathon-Journey-Summary.pdf) · [IIT Hyderabad event](https://finshield.iith.ac.in/hackathon) |
 | Economic Times AI Hackathon 2026 | The official event page says prompts were released to shortlisted participants. A submission identifies the digital public safety task. A publicly released prompt is still needed for intake. [Official event](https://economictimes.indiatimes.com/et-ai-hackathon/2nd-edition) |
 | JECRC TechFest and Vel Tech Fusion Forge | Team repositories identify CY_01 and a rural banking security task. The original organizer briefs are still needed. [JECRC team repository](https://github.com/Anukaranhiran/JU-techfest) · [Vel Tech team repository](https://github.com/ArokiyaNithish/AI-SecureRuralPay-App) |
-| Cyber 9/12 Strategy Challenge | The organizer lists university-facing regional editions across Africa, Europe, Asia, Latin America, Oceania, and the United States. A published edition-specific scenario packet is still needed. [Organizer overview](https://www.atlanticcouncil.org/programs/cyber-statecraft-initiative/cyber-912/) |
 
 ## University and academic competition sources
 
@@ -57,7 +83,7 @@ This pass added 37 organizer-published briefs across 13 programs, including 12 p
 | Tula’s University Hack the Future 3.0 | The event’s source lists a cybersecurity track. The individual briefs are still unverified. [Event site source](https://github.com/piyush-lingwal/HackTheFuture3.0) |
 | Universitas Gadjah Mada FindIT! 2026 | Two team repositories identify a face anti-spoofing track. The organizer’s competition prompt was blocked. [Competition page](https://www.kaggle.com/competitions/data-analytics-competition-dac-find-it-2026/overview) |
 | MIT Beaver Works Embedded Security | The official CrASHBoot reference guide assigns a defensive firmware build and refers to a separate rules document for the security requirements. The full rules remain pending. [Reference guide](https://github.com/embsec/reference-26) |
-| MIT Policy Hackathon 2018 and NTIRE 2026 | Team repositories led to the data-breach policy and robust deepfake-detection tracks. The original MIT prompt remains unverified, and the CVF challenge report was blocked. |
+| MIT Policy Hackathon 2018 | Team repositories led to a data-breach policy track. The original MIT prompt remains unverified. |
 
 ## Independent project collections reviewed
 
@@ -78,7 +104,7 @@ This pass added 37 organizer-published briefs across 13 programs, including 12 p
 | Junction 2019 Ericsson challenge | Multiple participant projects identify the cyber-awareness-for-children task. The organizer’s archived site and sponsor site were both blocked. | Ericsson’s or Junction’s original challenge page, PDF, or event handbook. |
 | European Cybersecurity Challenge | ECSC and ENISA sources were blocked. Repository search did not verify a published standalone defense brief. | An edition’s blue-team or incident-response problem book from ENISA or a national organizer. |
 | CyberChallenge.IT | The organizer profile opened. The national event site was blocked, and a qualifying published prompt remains unverified. | An official defensive design or investigation brief for a named edition. |
-| CSAW | The competition page was blocked. Repository search did not verify an organizer’s defensive problem brief. | The original prompt for a named defensive, applied, or research track. |
+| CSAW | Added the 2021 Embedded Security defensive research track. The 2025 Hack3D rules state that the prompt was sent to registered teams. | Published prompts for other defensive tracks and regional editions. |
 | STACK the Flags | The GovTech site and event-platform route were blocked. | A GovTech challenge handbook or original non-flag investigation brief with its edition. |
 | ITU 2020 privacy and 2023 SDN | The organizer archive’s relevant files contain unrelated material, and the original 2023 challenge page was blocked. | The original 2020 privacy-preserving healthcare or 2023 SDN detection prompt. |
 | HackMIT, PennApps, Hack the North, Major League Hacking, and other ETHGlobal editions | Indexed organizer repositories and previously reviewed event materials produced no additional qualifying sponsor prompts. Event pages were blocked. | An event year, sponsor name, and original cybersecurity build prompt or judging sheet. |
@@ -119,7 +145,7 @@ Intake requires an organizer-published problem with a concrete cybersecurity bui
 | picoCTF | Carnegie Mellon’s public platform repository and event website. | Platform source opened. Event website blocked. A standalone published brief remains unverified. [Platform repository](https://github.com/picoCTF/picoCTF) |
 | CyberChallenge.IT | Organizer GitHub profile and event website. | Profile opened. Event website blocked. National edition prompts remain pending. [Organizer profile](https://github.com/cyberchallengeit) |
 | European Cybersecurity Challenge | Organizer site and ENISA education page. | Both blocked. Year-by-year national and European briefs remain pending. [ECSC](https://ecsc.eu/) · [ENISA](https://www.enisa.europa.eu/) |
-| CSAW | Competition page. | Blocked. Defensive tracks and regional editions remain pending. [CSAW](https://www.csaw.io/ctf) |
+| CSAW | Embedded Security Challenge and Hack3D organizer archives. | Added the 2021 research track. Hack3D and additional defensive regional briefs remain pending. [CSAW competition archive](https://csaw.io/competition/embedded-security-challenge) |
 | National Collegiate Cyber Defense Competition | National organizer page. | Blocked. Published competition scenarios remain pending. [CCDC](https://www.nationalccdc.org/) |
 | STACK the Flags | GovTech Singapore website and repository index. | Website blocked. Organizer repository search produced no confirmed prompt. [GovTech Singapore](https://www.tech.gov.sg/) |
 | DARPA AI Cyber Challenge | DARPA and AIxCC Finals GitHub indexes. | Finals repositories opened. Original standalone problem briefs remain pending. Related historical syntheses are archived. [Finals organization](https://github.com/aixcc-finals) |

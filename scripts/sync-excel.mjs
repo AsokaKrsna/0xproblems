@@ -30,6 +30,7 @@ const CATEGORY_META = {
   'Privacy, Identity & Biometrics': { code: 'PRV', color: '#818cf8' },
   'PQC & Blockchain': { code: 'PQC', color: '#ec4899' },
   'AI Model Security': { code: 'AIM', color: '#f97316' },
+  'Cyber Crisis & Policy': { code: 'CRS', color: '#14b8a6' },
 }
 
 const FALLBACK_COLORS = [
