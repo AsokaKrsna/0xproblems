@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { ArrowLeft, Check, Hexagon, List, Search, SlidersHorizontal, X } from 'lucide-react'
+import { ArrowLeft, ArrowUpRight, Check, Hexagon, List, Search, SlidersHorizontal, X } from 'lucide-react'
 import { readAtlasLocation, relevanceOptions, writeAtlasLocation, type AtlasLocation } from './atlasLocation'
 import { getProgramName, loadSearchDescriptions } from './dataAccess'
 import type { ProblemItem, ProblemsDataset } from './types'
@@ -218,20 +218,27 @@ export function App({ dataset }: { dataset: ProblemsDataset }) {
       </div>
 
       <footer className="atlas-footer">
-        <button type="button" className="atlas-footer-card atlas-footer-action" aria-label={footerAction}
-          onClick={() => navigate({ viewMode: viewMode === 'map' ? 'list' : 'map' })}>
-          <span className="atlas-footer-title">Find a problem worth solving.</span>
-          <span className="atlas-footer-label">
+        <div className="atlas-footer-card atlas-footer-intro">
+          <p className="atlas-footer-title">Find a problem worth solving.</p>
+          <p className="atlas-footer-detail">Explore published cybersecurity briefs and the topics they connect.</p>
+          <button type="button" className="atlas-footer-action" aria-label={footerAction}
+            onClick={() => navigate({ viewMode: viewMode === 'map' ? 'list' : 'map' })}>
             <span>{footerAction}</span>
-            {viewMode === 'map' ? <List size={14} aria-hidden /> : <Hexagon size={14} aria-hidden />}
-          </span>
-        </button>
-        <dl className="atlas-footer-card atlas-stats" aria-label="Collection totals">
-          <div><dt>briefs</dt><dd>{dataset.totalUnique}</dd></div>
-          <div><dt>categories</dt><dd>{dataset.categories.length}</dd></div>
-          <div><dt>programs</dt><dd>{programCount}</dd></div>
-          <div><dt>cross-listed</dt><dd>{dataset.master.filter(item => item.otherCategories.length > 0).length}</dd></div>
-        </dl>
+            <ArrowUpRight className="atlas-footer-arrow" size={13} aria-hidden />
+            {viewMode === 'map'
+              ? <List className="atlas-footer-icon" size={14} aria-hidden />
+              : <Hexagon className="atlas-footer-icon" size={14} aria-hidden />}
+          </button>
+        </div>
+        <div className="atlas-footer-card atlas-footer-meta">
+          <dl className="atlas-stats" aria-label="Collection totals">
+            <div><dt>briefs</dt><dd>{dataset.totalUnique}</dd></div>
+            <div><dt>categories</dt><dd>{dataset.categories.length}</dd></div>
+            <div><dt>programs</dt><dd>{programCount}</dd></div>
+            <div><dt>cross-listed</dt><dd>{dataset.master.filter(item => item.otherCategories.length > 0).length}</dd></div>
+          </dl>
+          <p className="atlas-footer-detail">Marks are briefs. Lines show shared briefs.</p>
+        </div>
       </footer>
       <ProblemDrawer problem={selectedProblem} categories={dataset.categories} onClose={() => selectProblem(null)} onJumpCategory={jumpCategory} />
     </div>
