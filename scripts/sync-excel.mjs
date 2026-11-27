@@ -52,8 +52,11 @@ function normalizeRow(row, categoryName) {
     const n = Number(v)
     return Number.isFinite(n) ? n : 0
   }
+  const programSeries = String(row['Program Series'] ?? '').trim()
+  const archiveReason = String(row['Archive Reason'] ?? '').trim()
   return {
     id: String(row['ID'] ?? '').trim(),
+    masterId: String(row['Master ID'] ?? '').trim(),
     title: String(row['Title'] ?? '').trim(),
     description: String(row['Description'] ?? '').trim(),
     buildType: String(row['Build Type'] ?? '').trim(),
@@ -62,27 +65,87 @@ function normalizeRow(row, categoryName) {
     otherCategories: parseOtherCategories(row['Other categories']),
     demandImpact: num(row['Demand/Impact (Approx)']),
     competition: String(row['Competition/Program'] ?? '').trim(),
+    ...(programSeries && { programSeries }),
     editionYear: String(row['Edition/Year'] ?? '').trim(),
     region: String(row['Region'] ?? '').trim(),
     agency: String(row['Agency/Organization'] ?? '').trim(),
     sourceUrl: String(row['Source URL'] ?? '').trim(),
+    sourceId: String(row['Source ID'] ?? '').trim(),
     relevance2026: num(row['2026 Relevance']),
     category: categoryName,
+    ...(archiveReason && { archiveReason }),
   }
 }
 
 const SKIP_SHEETS = new Set(['All Curated (Master)', 'Dashboard & Summary'])
+
+function readItems(sheetName) {
+  const sheet = wb.Sheets[sheetName]
+  if (!sheet) return []
+  return XLSX.utils.sheet_to_json(sheet, { defval: '' })
+    .map(row => normalizeRow(row, sheetName))
+    .filter(item => item.id && item.title)
+}
+
+const masterItems = readItems('All Curated (Master)').map(item => ({ ...item, masterId: item.id }))
+const masterById = new Map(masterItems.map(item => [item.id, item]))
+if (masterById.size !== masterItems.length) throw new Error('Duplicate ID in All Curated (Master)')
+
+// Older workbooks have no Master ID column and list different IDs on category sheets.
+const masterByTitle = new Map()
+for (const item of masterItems) {
+  const matches = masterByTitle.get(item.title) ?? []
+  matches.push(item)
+  masterByTitle.set(item.title, matches)
+}
+const categoryOnlyIds = new Map()
+function matchesBrief(master, item) {
+  return master.title === item.title && master.description === item.description &&
+    master.sourceUrl === item.sourceUrl && master.competition === item.competition &&
+    master.editionYear === item.editionYear && master.sourceId === item.sourceId
+}
+
+function resolveMasterId(item) {
+  if (item.masterId) {
+    const master = masterById.get(item.masterId)
+    if (!master) throw new Error(`${item.category}: ${item.id} references missing Master ID ${item.masterId}`)
+    if (!matchesBrief(master, item)) throw new Error(`${item.category}: ${item.id} differs from master brief ${item.masterId}`)
+    return item.masterId
+  }
+
+  if (!masterItems.length) {
+    const id = categoryOnlyIds.get(item.title) ?? item.id
+    categoryOnlyIds.set(item.title, id)
+    return id
+  }
+
+  const matches = masterByTitle.get(item.title) ?? []
+  if (matches.length === 1) return matches[0].id
+  const exact = matches.filter(master => matchesBrief(master, item))
+  if (exact.length === 1) return exact[0].id
+  throw new Error(`${item.category}: set Master ID for ${item.id} (${item.title})`)
+}
 
 const categories = []
 let colorIdx = 0
 
 for (const sheetName of wb.SheetNames) {
   if (SKIP_SHEETS.has(sheetName)) continue
-  const ws = wb.Sheets[sheetName]
-  const rawRows = XLSX.utils.sheet_to_json(ws, { defval: '' })
-  const items = rawRows
-    .map((r) => normalizeRow(r, sheetName))
-    .filter((item) => item.id && item.title)
+  const linkedItems = readItems(sheetName).map(item => {
+    const masterId = resolveMasterId(item)
+    return { ...item, masterId, programSeries: masterById.get(masterId)?.programSeries ?? item.programSeries }
+  })
+  if (new Set(linkedItems.map(item => item.id)).size !== linkedItems.length) {
+    throw new Error(`Duplicate ID in ${sheetName}`)
+  }
+  if (new Set(linkedItems.map(item => item.masterId)).size !== linkedItems.length) {
+    throw new Error(`A master brief appears more than once in ${sheetName}`)
+  }
+  for (const item of linkedItems) {
+    const master = masterById.get(item.masterId)
+    if (master?.archiveReason && master.category === 'All Curated (Master)') master.category = sheetName
+  }
+  const items = linkedItems.filter(item => !masterById.get(item.masterId)?.archiveReason)
 
   const meta = CATEGORY_META[sheetName] ?? {
     code: sheetName.replace(/[^A-Za-z]/g, '').slice(0, 3).toUpperCase() || 'CAT',
@@ -101,25 +164,19 @@ for (const sheetName of wb.SheetNames) {
   })
 }
 
-let masterItems = []
-if (wb.Sheets['All Curated (Master)']) {
-  const rawMaster = XLSX.utils.sheet_to_json(wb.Sheets['All Curated (Master)'], { defval: '' })
-  masterItems = rawMaster
-    .map((r) => normalizeRow(r, 'All Curated (Master)'))
-    .filter((item) => item.id && item.title)
-}
-
+const activeMaster = masterItems.filter(item => !item.archiveReason)
 const payload = {
   sourceFile: 'Classified_Cybersecurity_Problem_statement_collection.xlsx',
-  totalUnique: masterItems.length || categories.reduce((acc, c) => acc + c.count, 0),
+  totalUnique: masterItems.length ? activeMaster.length : categories.reduce((acc, c) => acc + c.count, 0),
   categories,
-  master: masterItems,
+  master: activeMaster,
+  archived: masterItems.filter(item => item.archiveReason).map(item => ({ ...item, otherCategories: [] })),
 }
 
 fs.mkdirSync(OUT_DIR, { recursive: true })
 fs.writeFileSync(OUT_PATH, JSON.stringify(payload, null, 2), 'utf8')
 console.log(
-  `Synced ${categories.length} categories (${payload.totalUnique} unique problems) -> src/data/problems.json`
+  `Synced ${categories.length} categories (${payload.totalUnique} active problems, ${payload.archived.length} archived) -> src/data/problems.json`
 )
 
 // Keep long specifications out of application JavaScript and the initial map index.
@@ -137,10 +194,11 @@ const webPayload = {
   categories: payload.categories.map(category => ({ ...category, items: category.items.map(compactItem) })),
   master: payload.master.map(compactItem),
 }
+const searchJSON = JSON.stringify(descriptions)
+webPayload.archived = payload.archived.map(compactItem)
 for (const [key, description] of Object.entries(descriptions)) {
   fs.writeFileSync(path.join(BRIEF_DIR, `${key}.json`), JSON.stringify({ description }), 'utf8')
 }
-const searchJSON = JSON.stringify(descriptions)
 const searchHash = createHash('sha256').update(searchJSON).digest('hex').slice(0, 20)
 const searchFilename = `search-${searchHash}.json`
 fs.writeFileSync(path.join(DATA_DIR, searchFilename), searchJSON, 'utf8')

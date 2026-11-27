@@ -9,18 +9,22 @@ async function getJSON(url: string) {
 }
 const assetURL = (path: string) => `${import.meta.env.BASE_URL}${path}`
 
+export function getProgramName(item: ProblemItem) {
+  return item.programSeries || item.competition || 'Program not specified'
+}
+
 export async function loadDataset(): Promise<ProblemsDataset> {
   const source = await getJSON(datasetUrl) as ProblemsDataset
   if (!Array.isArray(source.categories) || !Array.isArray(source.master)) throw new Error('Invalid problem index')
   // Sheet membership is authoritative; category names themselves contain commas.
   const membership = new Map<string, string[]>()
   for (const category of source.categories) for (const item of category.items) {
-    const names = membership.get(item.title) ?? []
-    if (!names.includes(category.name)) names.push(category.name)
-    membership.set(item.title, names)
+    const names = membership.get(item.masterId) ?? []
+    names.push(category.name)
+    membership.set(item.masterId, names)
   }
   const normalize = (item: ProblemItem): ProblemItem => {
-    const names = membership.get(item.title) ?? []
+    const names = membership.get(item.masterId) ?? []
     const category = names.includes(item.category) ? item.category : names[0] ?? item.category
     return { ...item, category, otherCategories: names.filter(name => name !== category) }
   }

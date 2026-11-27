@@ -1,5 +1,6 @@
 export interface ProblemItem {
   id: string
+  masterId: string
   title: string
   description: string
   descriptionKey?: string
@@ -9,12 +10,15 @@ export interface ProblemItem {
   otherCategories: string[]
   demandImpact: number
   competition: string
+  programSeries?: string
   editionYear: string
   region: string
   agency: string
   sourceUrl: string
+  sourceId: string
   relevance2026: number
   category: string
+  archiveReason?: string
 }
 
 export interface ProblemCategory {
@@ -31,4 +35,5 @@ export interface ProblemsDataset {
   totalUnique: number
   categories: ProblemCategory[]
   master: ProblemItem[]
+  archived?: ProblemItem[]
 }

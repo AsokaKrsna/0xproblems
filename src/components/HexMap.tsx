@@ -150,8 +150,8 @@ export function HexMap({ categories, filteredByCategory, selectedCategory, selec
   const bridges = useMemo(() => {
     const result: { a: typeof layout[number], b: typeof layout[number], count: number }[] = []
     for (let a = 0; a < layout.length; a++) for (let b = a + 1; b < layout.length; b++) {
-      const titles = new Set(layout[a].items.map(item => item.title))
-      const count = layout[b].items.filter(item => titles.has(item.title)).length
+      const masterIds = new Set(layout[a].items.map(item => item.masterId))
+      const count = layout[b].items.filter(item => masterIds.has(item.masterId)).length
       if (count) result.push({ a: layout[a], b: layout[b], count })
     }
     return result

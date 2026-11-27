@@ -10,7 +10,8 @@ An open, zero-login cybersecurity problem atlas. Users explore categories, searc
 
 ## Capabilities and constraints
 - Existing React 19, TypeScript, Vite application. Preserve the existing workbook and Excel-to-JSON build workflow.
-- The current workbook contains 229 unique problems and 11 category sheets. Category membership includes duplicates across sheets.
+- The workbook contains 258 active briefs and 23 archived rows across 11 category sheets. A brief can appear in more than one category.
+- The home map can group briefs by topic or program. Program groups show editions and the organizations recorded on their briefs.
 - Preserve map and explorer views, category navigation, all filters, sorting, full specifications, relevance and impact scores, source links, Markdown copy, and category cross-links.
 - Source membership is defined by category sheets. A comma is not a safe separator for category names, since names contain commas.
 - A visual redesign of the entire interface was explicitly confirmed by the user on 2026-11-16. No deployment, commit, or push was requested.
