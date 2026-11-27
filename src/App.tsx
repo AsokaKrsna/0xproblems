@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { ArrowLeft, ArrowUpRight, Check, Hexagon, List, Search, SlidersHorizontal, X } from 'lucide-react'
+import { ArrowLeft, Check, Hexagon, List, Search, SlidersHorizontal, X } from 'lucide-react'
 import { readAtlasLocation, relevanceOptions, writeAtlasLocation, type AtlasLocation } from './atlasLocation'
 import { getProgramName, loadSearchDescriptions } from './dataAccess'
 import type { ProblemItem, ProblemsDataset } from './types'
@@ -139,8 +139,11 @@ export function App({ dataset }: { dataset: ProblemsDataset }) {
     if (item) navigate({ selectedCategory: name, mapFace: 'topic', programScope: null, problemId: item.masterId })
   }
 
+  const isTopicOverview = viewMode === 'map' && mapFace === 'topic' && !activeCategory
+  const footerAction = viewMode === 'map' ? 'Browse problems' : 'Return to the map'
+
   return (
-    <div className="atlas-app">
+    <div className={isTopicOverview ? 'atlas-app atlas-overview' : 'atlas-app'}>
       <a className="skip-link" href="#workspace">Skip to problems</a>
       <header className="topbar">
         <nav className="view-tabs" aria-label="View">
@@ -215,10 +218,15 @@ export function App({ dataset }: { dataset: ProblemsDataset }) {
       </div>
 
       <footer className="atlas-footer">
-        <button className="text-link" onClick={() => navigate({ viewMode: viewMode === 'map' ? 'list' : 'map' })}>
-          {viewMode === 'map' ? 'Browse problems' : 'Return to the map'}<ArrowUpRight size={13} aria-hidden />
+        <button type="button" className="atlas-footer-card atlas-footer-action" aria-label={footerAction}
+          onClick={() => navigate({ viewMode: viewMode === 'map' ? 'list' : 'map' })}>
+          <span className="atlas-footer-title">Find a problem worth solving.</span>
+          <span className="atlas-footer-label">
+            <span>{footerAction}</span>
+            {viewMode === 'map' ? <List size={14} aria-hidden /> : <Hexagon size={14} aria-hidden />}
+          </span>
         </button>
-        <dl className="atlas-stats" aria-label="Collection totals">
+        <dl className="atlas-footer-card atlas-stats" aria-label="Collection totals">
           <div><dt>briefs</dt><dd>{dataset.totalUnique}</dd></div>
           <div><dt>categories</dt><dd>{dataset.categories.length}</dd></div>
           <div><dt>programs</dt><dd>{programCount}</dd></div>

@@ -227,7 +227,13 @@ export function HexMap({ categories, filteredByCategory, selectedCategory, selec
         <g ref={cursorRef} className="cursor-crosshair" visibility="hidden" aria-hidden="true"><line ref={horizontalAxisRef} /><line ref={verticalAxisRef} /><text ref={cursorLabelRef} /></g>
       </svg>
       {!total && <div className="map-empty"><h2>No matching problems</h2><p>Try a different search or clear your filters.</p></div>}
-      <div className="map-bottom-bar"><span className="map-hint">{activeCategory ? 'Scroll for next / previous category' : 'Select a category to explore'}<span> · Ctrl + scroll to zoom</span></span><div className="zoom-controls">{activeCategory && <><button aria-label="Previous category" onClick={() => stepCategory(-1)}><ChevronUp size={14} /></button><button aria-label="Next category" onClick={() => stepCategory(1)}><ChevronDown size={14} /></button></>}<button aria-label="Zoom out" onClick={() => setZoom(value => Math.max(0.4, value / 1.2))} disabled={zoom <= 0.4}><Minus size={14} /></button><output aria-label="Zoom level">{Math.round(zoom * 100)}%</output><button aria-label="Zoom in" onClick={() => setZoom(value => Math.min(7, value * 1.2))} disabled={zoom >= 7}><Plus size={14} /></button><button aria-label="Reset map view" onClick={reset}><LocateFixed size={14} /></button></div></div>
+      <div className="map-bottom-bar">
+        <span className="map-hint">
+          {activeCategory ? 'Scroll for next / previous category' : 'Select a category to explore'}
+          <span>Ctrl + scroll to zoom</span>
+        </span>
+        <div className="zoom-controls">{activeCategory && <><button aria-label="Previous category" onClick={() => stepCategory(-1)}><ChevronUp size={14} /></button><button aria-label="Next category" onClick={() => stepCategory(1)}><ChevronDown size={14} /></button></>}<button aria-label="Zoom out" onClick={() => setZoom(value => Math.max(0.4, value / 1.2))} disabled={zoom <= 0.4}><Minus size={14} /></button><output aria-label="Zoom level">{Math.round(zoom * 100)}%</output><button aria-label="Zoom in" onClick={() => setZoom(value => Math.min(7, value * 1.2))} disabled={zoom >= 7}><Plus size={14} /></button><button aria-label="Reset map view" onClick={reset}><LocateFixed size={14} /></button></div>
+      </div>
       {preview && activeCategory && <div className="map-preview"><span>{preview.id} · Relevance {preview.relevance2026}/10</span><p>{preview.title}</p></div>}
     </div>
     {!activeCategory && <nav className="mobile-category-directory" aria-label="Explore categories">{layout.map(({ category, items }) => <button key={category.name} onClick={() => onSelectCategory(category.name)}><span>{category.name}</span><span>{items.length}</span></button>)}</nav>}
