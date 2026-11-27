@@ -164,7 +164,7 @@ export function HexMap({ categories, filteredByCategory, selectedCategory, selec
 
   return <div className={`map-surface ${activeCategory ? 'category-focused' : ''}`}>
     <div className="map-canvas">
-      <svg ref={svgRef} className={`atlas-svg ${dragging ? 'is-dragging' : ''}`} viewBox={compact ? '250 15 700 700' : '0 0 1200 740'} role="group" aria-label={activeCategory ? `${activeCategory.name} in the connected problem map` : 'Interactive cybersecurity category map'}
+      <svg ref={svgRef} className={`atlas-svg ${dragging ? 'is-dragging' : ''}`} viewBox={compact ? '250 15 700 700' : '0 0 1200 740'} role="group" aria-label={activeCategory ? `${activeCategory.name} in the connected problem map` : 'Interactive cybersecurity category map'} aria-describedby="topic-map-description"
         onPointerDown={event => {
           if (event.button !== 0) return
           drag.current = { x: event.clientX, y: event.clientY, panX: pan.x, panY: pan.y, moved: false }; setDragging(true)
@@ -179,6 +179,7 @@ export function HexMap({ categories, filteredByCategory, selectedCategory, selec
           setPan({ x: drag.current.panX + x, y: drag.current.panY + y })
         }}
         onPointerUp={() => setDragging(false)} onPointerCancel={() => { setDragging(false); hideCursor() }} onPointerLeave={() => { setDragging(false); setHoveredProblem(null); setHoveredCategory(null); hideCursor() }}>
+        <desc id="topic-map-description">Each mark represents a brief. Lines connect categories with shared briefs.</desc>
         <g className="map-world" transform={`translate(${CX + pan.x} ${CY + pan.y}) scale(${zoom}) translate(${cameraOffset} 0) rotate(${rotation}) translate(${-CX} ${-CY})`}>
           <circle cx={CX} cy={CY} r={312} className="map-orbit" />
           <circle cx={CX} cy={CY} r={204} className="map-inner-orbit" />
